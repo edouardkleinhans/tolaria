@@ -30,6 +30,7 @@ vi.mock('../../ui/theme/useMobileTheme', () => ({
 		listStyles: { group: {}, taskIcon: {}, taskRow: {} },
 		mobileColors: { primary: '#00f', textMuted: '#777' },
 		textStyles: { body: {} },
+		titleBlockStyles: { container: {} },
 	}),
 }))
 
@@ -60,4 +61,15 @@ it('lets read-only task checkboxes toggle and exposes their checked state', asyn
 	expect(checkbox?.getAttribute('aria-checked')).toBe('false')
 	await act(async () => checkbox?.click())
 	expect(onToggleTask).toHaveBeenCalledWith(4)
+})
+
+it('still shows the title of a note that has no body blocks', async () => {
+	await act(async () => root.render(createElement(MobileEditorBlocks, {
+		blocks: [],
+		fallbackBullets: [],
+		tableOfContentsTitle: 'Only a title',
+		interactions: { onNavigateWikilink: vi.fn(), onToggleTask: vi.fn() },
+	})))
+
+	expect(host.textContent).toContain('Only a title')
 })
