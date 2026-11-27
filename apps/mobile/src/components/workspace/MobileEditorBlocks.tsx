@@ -66,7 +66,20 @@ export function MobileEditorBlocks({
   interactions,
 }: MobileEditorBlocksProps) {
   if (blocks.length === 0) {
-    return <FallbackBullets bullets={fallbackBullets} />
+    // A note holding only its H1 has no body blocks: still show the title.
+    const emptyBodyTitle = renderTitleBlock ? tableOfContentsTitle.trim() : ''
+    return (
+      <>
+        {emptyBodyTitle ? (
+          <EditorTitleBlock
+            text={emptyBodyTitle}
+            tableOfContentsTargetId={mobileTableOfContentsTitleTargetId}
+            onTableOfContentsTargetLayout={onTableOfContentsTargetLayout}
+          />
+        ) : null}
+        <FallbackBullets bullets={fallbackBullets} />
+      </>
+    )
   }
 
   const tableOfContentsTargetIds = mobileTableOfContentsTargetIdsForBlocks({

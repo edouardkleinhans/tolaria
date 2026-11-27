@@ -15,6 +15,7 @@ vi.mock("react-native", () => ({
 	View: ({ children, testID }: { children?: ReactNode; testID?: string }) =>
 		createElement("div", { "data-testid": testID }, children),
 	StyleSheet: { create: (styles: object) => styles, hairlineWidth: 1 },
+	BackHandler: { addEventListener: () => ({ remove: () => {} }) },
 }));
 vi.mock("phosphor-react-native", () => ({ List: () => null }));
 vi.mock("../components/workspace/MobileNoteListPanel", () => ({
