@@ -310,10 +310,10 @@ function ReadOnlyContent({ props }: { props: EditorContentProps }) {
 		onTableOfContentsTargetLayout,
 		onUpdateContent,
 	} = props;
-	// Parse the live text: note.editorBlocks is a load-time snapshot and is stale (empty) after the note was typed into.
+	// Parse the live text: note.editorBlocks is a load-time snapshot, stale after typing and capped at 10 blocks for previews.
 	const live = useMemo(() => {
 		if (note.rawContent === undefined) return null;
-		const parsed = localVaultEditorBlocks(mobileDocumentBody(note.rawContent));
+		const parsed = localVaultEditorBlocks(mobileDocumentBody(note.rawContent), Number.POSITIVE_INFINITY);
 		return { blocks: parsed, bullets: localVaultEditorBullets(parsed) };
 	}, [note.rawContent]);
 	const readBlocks = live?.blocks ?? note.editorBlocks ?? blocks;
